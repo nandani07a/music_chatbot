@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Music AI - Chatbot</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary": "#ffffff",
+                        "tertiary-fixed-dim": "#ffb0cd",
+                        "surface": "#f8f9fa",
+                        "error-container": "#ffdad6",
+                        "surface-container-low": "#f3f4f5",
+                        "on-secondary-container": "#686271",
+                        "on-primary-fixed-variant": "#5b2f90",
+                        "surface-dim": "#d9dadb",
+                        "on-error": "#ffffff",
+                        "tertiary-fixed": "#ffd9e4",
+                        "secondary": "#625c6b",
+                        "primary-fixed": "#eedbff",
+                        "on-secondary": "#ffffff",
+                        "primary-fixed-dim": "#dab9ff",
+                        "outline": "#7c7482",
+                        "inverse-primary": "#dab9ff",
+                        "secondary-fixed": "#e8dff1",
+                        "outline-variant": "#cdc3d2",
+                        "on-tertiary-container": "#ffb7d1",
+                        "primary-container": "#6b3fa0",
+                        "on-primary-fixed": "#2a0053",
+                        "tertiary": "#731a47",
+                        "on-surface-variant": "#4b4451",
+                        "secondary-container": "#e8dff1",
+                        "on-tertiary-fixed": "#3e0021",
+                        "surface-tint": "#7448a9",
+                        "surface-container-high": "#e7e8e9",
+                        "surface-container": "#edeeef",
+                        "tertiary-container": "#91335f",
+                        "surface-variant": "#e1e3e4",
+                        "primary": "#522587",
+                        "inverse-on-surface": "#f0f1f2",
+                        "inverse-surface": "#2e3132",
+                        "on-error-container": "#93000a",
+                        "background": "#f8f9fa",
+                        "surface-container-highest": "#e1e3e4",
+                        "error": "#ba1a1a",
+                        "on-primary-container": "#ddbfff",
+                        "on-secondary-fixed": "#1e1926",
+                        "on-tertiary-fixed-variant": "#7e234f",
+                        "surface-bright": "#f8f9fa",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "secondary-fixed-dim": "#ccc3d5",
+                        "on-surface": "#191c1d",
+                        "on-secondary-fixed-variant": "#4a4453",
+                        "on-background": "#191c1d"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "lg": "24px",
+                        "margin-desktop": "32px",
+                        "md": "16px",
+                        "xl": "32px",
+                        "sm": "8px",
+                        "gutter": "24px",
+                        "base": "8px",
+                        "xs": "4px",
+                        "margin-mobile": "16px",
+                        "3xl": "64px",
+                        "2xl": "48px"
+                    },
+                    "fontFamily": {
+                        "label-sm": ["Manrope"],
+                        "headline-md": ["Manrope"],
+                        "title-md": ["Manrope"],
+                        "label-lg": ["Manrope"],
+                        "headline-lg": ["Manrope"],
+                        "body-lg": ["Manrope"],
+                        "title-lg": ["Manrope"],
+                        "body-md": ["Manrope"],
+                        "display-lg": ["Manrope"]
+                    },
+                    "fontSize": {
+                        "label-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.5px", "fontWeight": "500" }],
+                        "headline-md": ["28px", { "lineHeight": "36px", "fontWeight": "600" }],
+                        "title-md": ["16px", { "lineHeight": "24px", "letterSpacing": "0.15px", "fontWeight": "500" }],
+                        "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.1px", "fontWeight": "500" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "600" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "letterSpacing": "0.5px", "fontWeight": "400" }],
+                        "title-lg": ["22px", { "lineHeight": "28px", "fontWeight": "500" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.25px", "fontWeight": "400" }],
+                        "display-lg": ["57px", { "lineHeight": "64px", "letterSpacing": "-0.25px", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background-color: theme('colors.background');
+            color: theme('colors.on-background');
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  </head>
+<body class="antialiased min-h-screen flex flex-col items-center justify-center bg-surface-container-low">
+<div class="w-full max-w-[680px] bg-background min-h-screen flex flex-col relative shadow-[0_4px_24px_0_rgba(107,63,160,0.08)]">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full max-w-[680px] z-50 bg-surface/80 backdrop-blur-md shadow-sm shadow-primary/5 transition-colors">
+<div class="flex items-center justify-between px-margin-mobile py-sm min-h-[64px]">
+<div class="flex items-center gap-md">
+<button class="flex items-center justify-center p-2 rounded-full hover:bg-surface-container-high transition-colors active:scale-95 duration-200 text-on-surface-variant dark:text-outline-variant">
+<span class="material-symbols-outlined text-[24px]">music_note</span>
+</button>
+<h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed">Music AI</h1>
+</div>
+<div class="flex items-center">
+<button class="flex items-center justify-center p-2 rounded-full hover:bg-surface-container-high transition-colors active:scale-95 duration-200 text-on-surface-variant dark:text-outline-variant">
+<span class="material-symbols-outlined text-[24px]">more_vert</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Chat Body (Empty state) -->
+<main id="chat-container" class="flex-1 flex flex-col px-margin-mobile pt-[80px] pb-[100px] gap-xl overflow-y-auto w-full scroll-smooth">
+    <!-- Initial greeting or empty state could go here, but requirements say empty on first load -->
+</main>
+<!-- Input Area -->
+<div class="fixed bottom-0 w-full max-w-[680px] z-50 bg-surface-container-lowest border-t border-outline-variant/20 px-margin-mobile py-md shadow-[0_-8px_24px_0_rgba(107,63,160,0.06)]">
+    <!-- MD3 Filled Input -->
+    <div class="relative flex items-end gap-sm bg-surface-container-low rounded-t-sm rounded-b-none px-sm py-xs group">
+        <!-- Bottom stroke idle -->
+        <div class="absolute bottom-0 left-0 right-0 h-[1px] bg-on-surface-variant/40"></div>
+        <!-- Bottom stroke focus (expands from center) -->
+        <div class="absolute bottom-0 left-0 right-0 h-[2px] bg-primary scale-x-0 group-focus-within:scale-x-100 transition-transform duration-300 origin-center"></div>
+
+        <input type="file" id="image-input" accept="image/*" class="hidden">
+        <button id="image-btn" class="flex items-center justify-center p-2 rounded-full text-on-surface-variant hover:bg-surface-container-high transition-colors mb-0.5 shrink-0 z-10">
+            <span class="material-symbols-outlined text-[24px]">add_photo_alternate</span>
+        </button>
+        <div class="flex-1 flex flex-col pt-2 pb-1 z-10">
+            <div id="image-preview" class="hidden mb-2 relative inline-block">
+                <img src="" alt="Preview" class="h-20 w-20 object-cover rounded-lg border border-outline-variant">
+                <button id="remove-image" class="absolute -top-2 -right-2 bg-error text-on-error rounded-full p-0.5 shadow-sm">
+                    <span class="material-symbols-outlined text-[16px]">close</span>
+                </button>
+            </div>
+            <textarea id="chat-input" class="flex-1 bg-transparent border-none focus:ring-0 resize-none max-h-[120px] py-1 px-0 font-body-lg text-body-lg text-on-surface placeholder:text-on-surface-variant/60 w-full rounded-none" placeholder="Ask me anything music..." rows="1" style="scrollbar-width: none;"></textarea>
+        </div>
+        <button id="send-btn" class="flex items-center justify-center p-2 rounded-full bg-surface-variant text-outline opacity-50 cursor-not-allowed transition-colors shrink-0 mb-0.5 z-10" disabled="">
+            <span class="material-symbols-outlined text-[24px]" style="font-variation-settings: 'FILL' 1;">send</span>
+        </button>
+    </div>
+    <div class="flex justify-center mt-sm">
+        <p class="font-label-sm text-label-sm text-on-surface-variant/60">Music AI can make mistakes. Verify important info.</p>
+    </div>
+</div>
+</div>
+<<style>
+    /* Markdown Styles */
+    .bot-bubble-content p { margin-bottom: 0.75rem; }
+    .bot-bubble-content p:last-child { margin-bottom: 0; }
+    .bot-bubble-content ul, .bot-bubble-content ol { padding-left: 1.5rem; margin-bottom: 0.75rem; }
+    .bot-bubble-content li { margin-bottom: 0.25rem; }
+    .bot-bubble-content strong { font-weight: 700; color: theme('colors.primary'); }
+    .bot-bubble-content em { font-style: italic; }
+    
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+</style>
+<script>
+    let conversationHistory = [];
+    let attachedFile = null;
+
+    const chatContainer = document.getElementById('chat-container');
+    const chatInput = document.getElementById('chat-input');
+    const sendBtn = document.getElementById('send-btn');
+    const imageBtn = document.getElementById('image-btn');
+    const imageInput = document.getElementById('image-input');
+    const imagePreview = document.getElementById('image-preview');
+    const previewImg = imagePreview.querySelector('img');
+    const removeImageBtn = document.getElementById('remove-image');
+
+    // Image upload handling
+    imageBtn.addEventListener('click', () => imageInput.click());
+    
+    imageInput.addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (file) {
+            attachedFile = file;
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                previewImg.src = e.target.result;
+                imagePreview.classList.remove('hidden');
+            };
+            reader.readAsDataURL(file);
+            updateSendButton();
+        }
+    });
+
+    removeImageBtn.addEventListener('click', () => {
+        attachedFile = null;
+        imageInput.value = '';
+        imagePreview.classList.add('hidden');
+        previewImg.src = '';
+        updateSendButton();
+    });
+
+    function updateSendButton() {
+        const text = chatInput.value.trim();
+        const hasContent = text.length > 0 || attachedFile !== null;
+        
+        sendBtn.disabled = !hasContent;
+        if (hasContent) {
+            sendBtn.classList.remove('opacity-50', 'cursor-not-allowed', 'bg-surface-variant', 'text-outline');
+            sendBtn.classList.add('bg-primary', 'text-on-primary', 'shadow-md', 'hover:bg-primary/90', 'active:scale-95');
+        } else {
+            sendBtn.classList.add('opacity-50', 'cursor-not-allowed', 'bg-surface-variant', 'text-outline');
+            sendBtn.classList.remove('bg-primary', 'text-on-primary', 'shadow-md', 'hover:bg-primary/90', 'active:scale-95');
+        }
+    }
+
+    chatInput.addEventListener('input', function() {
+        this.style.height = 'auto';
+        this.style.height = (this.scrollHeight) + 'px';
+        updateSendButton();
+    });
+
+    chatInput.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter' && !e.shiftKey) {
+            e.preventDefault();
+            if (!sendBtn.disabled) sendBtn.click();
+        }
+    });
+
+    function appendMessage(role, content, isMarkdown = false) {
+        const msgDiv = document.createElement('div');
+        msgDiv.className = role === 'user' ? 'flex justify-end w-full animate-[fadeIn_0.3s_ease-out]' : 'flex gap-sm w-full animate-[fadeIn_0.3s_ease-out]';
+        
+        if (role === 'user') {
+            msgDiv.innerHTML = `
+                <div class="bg-primary text-on-primary rounded-[20px] rounded-tr-sm px-md py-sm max-w-[85%] shadow-sm">
+                    <p class="font-body-lg text-body-lg whitespace-pre-wrap">${content.replace(/</g, "&lt;").replace(/>/g, "&gt;")}</p>
+                </div>
+            `;
+        } else {
+            const parsedContent = isMarkdown ? marked.parse(content) : content;
+            msgDiv.innerHTML = `
+                <div class="w-8 h-8 rounded-full bg-primary-container/20 flex items-center justify-center shrink-0 mt-1">
+                    <span class="material-symbols-outlined text-[16px] text-primary">${role === 'error' ? 'error' : 'music_note'}</span>
+                </div>
+                <div class="flex flex-col gap-sm max-w-[85%] w-full">
+                    <div class="${role === 'error' ? 'bg-error-container/20 border-error/20 text-error' : 'bg-surface-container-lowest border-outline-variant/20 text-on-surface'} border rounded-[20px] rounded-tl-sm px-md py-sm shadow-sm">
+                        <div class="font-body-lg text-body-lg bot-bubble-content">${parsedContent}</div>
+                    </div>
+                </div>
+            `;
+        }
+        
+        chatContainer.appendChild(msgDiv);
+        chatContainer.scrollTop = chatContainer.scrollHeight;
+        return msgDiv;
+    }
+
+    function appendLoading() {
+        const loadingMsg = document.createElement('div');
+        loadingMsg.className = 'flex gap-sm w-full animate-[fadeIn_0.3s_ease-out]';
+        loadingMsg.innerHTML = `
+            <div class="w-8 h-8 rounded-full bg-primary-container/20 flex items-center justify-center shrink-0 mt-1">
+                <span class="material-symbols-outlined text-[16px] text-primary animate-spin">sync</span>
+            </div>
+            <div class="flex flex-col gap-sm max-w-[85%] w-full">
+                <div class="bg-surface-container-lowest border border-outline-variant/20 text-on-surface rounded-[20px] rounded-tl-sm px-md py-sm shadow-sm flex items-center gap-1 h-12 w-[60px] justify-center">
+                    <div class="w-1.5 h-1.5 rounded-full bg-primary/40 animate-bounce"></div>
+                    <div class="w-1.5 h-1.5 rounded-full bg-primary/60 animate-bounce" style="animation-delay: 0.15s"></div>
+                    <div class="w-1.5 h-1.5 rounded-full bg-primary/80 animate-bounce" style="animation-delay: 0.3s"></div>
+                </div>
+            </div>
+        `;
+        chatContainer.appendChild(loadingMsg);
+        chatContainer.scrollTop = chatContainer.scrollHeight;
+        return loadingMsg;
+    }
+
+    sendBtn.addEventListener('click', async () => {
+        const text = chatInput.value.trim();
+        if (!text && !attachedFile) return;
+
+        // Disable UI
+        sendBtn.disabled = true;
+        chatInput.disabled = true;
+        imageBtn.disabled = true;
+        
+        appendMessage('user', text || (attachedFile ? "[Image attached]" : ""));
+        
+        const loading = appendLoading();
+
+        try {
+            let response;
+            if (attachedFile) {
+                const formData = new FormData();
+                formData.append('message', text || "What is in this image?");
+                formData.append('image', attachedFile);
+                
+                response = await fetch('/vision', {
+                    method: 'POST',
+                    body: formData
+                });
+            } else {
+                response = await fetch('/chat', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        message: text,
+                        history: conversationHistory
+                    })
+                });
+            }
+
+            const data = await response.json();
+            chatContainer.removeChild(loading);
+
+            if (response.ok) {
+                appendMessage('model', data.reply, true);
+                
+                // Update history
+                conversationHistory.push({ role: "user", parts: [text || ""] });
+                conversationHistory.push({ role: "model", parts: [data.reply] });
+            } else {
+                handleError(data);
+            }
+
+        } catch (error) {
+            console.error('Fetch error:', error);
+            if (loading.parentNode) chatContainer.removeChild(loading);
+            appendMessage('error', "Something went wrong — please try again.");
+        } finally {
+            // Reset input and re-enable UI
+            chatInput.value = '';
+            chatInput.style.height = 'auto';
+            chatInput.disabled = false;
+            imageBtn.disabled = false;
+            removeImageBtn.click(); // Clears file/preview
+            updateSendButton();
+        }
+    });
+
+    function handleError(data) {
+        if (data.error === "rate_limit") {
+            appendMessage('model', "Music AI is a bit busy right now — try again in a moment.");
+        } else if (data.error === "auth") {
+            appendMessage('error', data.detail || "API key invalid or has no permissions for this project.");
+        } else {
+            appendMessage('error', "Something went wrong — please try again.");
+        }
+    }
+</script>
+</body></html>
